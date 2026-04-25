@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Iagt\Brand\Api\BrandRepositoryInterface" type="Iagt\Brand\Model\BrandRepository"/>
+    <preference for="Iagt\Brand\Api\BrandManagementInterface" type="Iagt\Brand\Model\BrandManagement"/>
+    <preference for="Iagt\Brand\Api\Data\BrandInterface" type="Iagt\Brand\Model\Brand"/>
+    <preference for="Iagt\Brand\Api\Data\BrandSearchResultsInterface" type="Iagt\Brand\Model\BrandSearchResults"/>
+
+    <virtualType name="IagtBrandGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">iagt_brand</argument>
+            <argument name="resourceModel" xsi:type="string">Iagt\Brand\Model\ResourceModel\Brand</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="brand_listing_data_source" xsi:type="string">IagtBrandGridCollection</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

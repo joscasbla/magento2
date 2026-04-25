@@ -1,0 +1,21 @@
+<?php
+/** @var \Iagt\Brand\Block\Product\BrandInfo $block */
+$brand = $block->getBrand();
+?>
+<?php if ($brand): ?>
+    <div class="product-brand-info">
+        <h3><?= $block->escapeHtml($brand->getName()) ?></h3>
+        <?php if ($brand->getLogo()): ?>
+            <div class="brand-logo">
+                <img src="<?= $block->escapeUrl($block->getLogoUrl((string)$brand->getLogo())) ?>"
+                     alt="<?= $block->escapeHtmlAttr($brand->getName()) ?>"
+                     loading="lazy"/>
+            </div>
+        <?php endif; ?>
+        <?php if ($brand->getDescription()): ?>
+            <div class="brand-description">
+                <?= $block->escapeHtml($brand->getDescription()) ?>
+            </div>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
